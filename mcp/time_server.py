@@ -21,6 +21,19 @@ def get_current_time(timezone: str = "UTC") -> str:
 
 
 @mcp.tool()
+def get_current_date(timezone: str = "UTC") -> str:
+    """
+    Récupère la date actuelle uniquement.
+    Format : YYYY-MM-DD
+    """
+    try:
+        now = datetime.now(ZoneInfo(timezone))
+        return now.strftime("%Y-%m-%d")
+    except Exception as e:
+        return f"Erreur : Fuseau horaire non reconnu. {str(e)}"
+
+
+@mcp.tool()
 def time_until_deadline(deadline: str) -> str:
     """
     Calcule le temps restant entre 'maintenant' et une date limite.
